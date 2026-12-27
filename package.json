@@ -1,0 +1,8 @@
+{
+  "name": "study-saathi",
+  "private": true,
+  "scripts": {
+    "dev": "python3 dev.py",
+    "build": "node build.mjs"
+  }
+}
