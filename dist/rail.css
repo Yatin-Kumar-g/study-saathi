@@ -9,21 +9,22 @@
 .dark :is(.nav.active,.nav:hover,.segmented .selected,.profile-button.active,.question-dot.current,.answer:not(:disabled):hover){background:#373161;color:#e3dfff;border-color:#a09aff}
 .dark :is(.primary,.brand-icon){background:#6054d8;color:white;border-color:#7269e7}.dark :is(.answer.correct,.question-dot.answered,.feedback.good){background:#163c35;color:#9deac9}.dark :is(.answer.wrong,.feedback.bad){background:#532c39;color:#ffc6c6}.dark :is(.tip b,.review-item .right,.view-btn){color:#bdb6ff}
 
-/* Quiz setup: native radios, independent of upload state. */
+/* Quiz setup: visible native radios and high-contrast selection in both themes. */
 .workbench > .card{min-width:0}
-.quiz-settings{margin:16px 0 0;padding:0;border:0;min-width:0}
+.quiz-settings{margin:16px 0 0;padding:0;border:0;min-width:0;--choice-bg:#fff;--choice-text:#30364e;--choice-border:#9299af;--choice-selected:#eeedfc;--choice-selected-text:#3429a9;--choice-active:#574bd5;--choice-focus:#574bd5}
+.dark .quiz-settings{--choice-bg:#2c3047;--choice-text:#f4f4ff;--choice-border:#858ca9;--choice-selected:#5145a9;--choice-selected-text:#fff;--choice-active:#c0b8ff;--choice-focus:#d2ccff}
 .quiz-settings legend{padding:0;font-size:14px;color:var(--ink);font-weight:650}
 .choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px}
 .choice-grid.count-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-.choice{display:block;position:relative;min-width:0;cursor:pointer}
-.choice input[type=radio]{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
-.choice span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 4px;border:1px solid var(--border);border-radius:9px;background:#fff;color:#535a72;font-size:14px;font-weight:650;transition:background .15s,border-color .15s}
-.choice:hover span{border-color:#a19aee}
-.choice input:checked+span{background:#eeedfc;color:#5148d4;border:2px solid #665bdc;padding:7px 3px}
-.choice input:focus-visible+span{outline:3px solid #aca4ff;outline-offset:2px}
+.quiz-settings .choice{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:46px;padding:8px 5px;cursor:pointer;border:2px solid var(--choice-border);border-radius:9px;background:var(--choice-bg);color:var(--choice-text);transition:background .15s,border-color .15s}
+.quiz-settings .choice input[type=radio]{appearance:auto;position:static;opacity:1;inset:auto;display:block;flex:0 0 15px;width:15px;height:15px;min-height:0;padding:0;margin:0;cursor:pointer;accent-color:var(--choice-active)}
+.quiz-settings .choice span{display:block;color:inherit;font-size:14px;font-weight:650;min-width:0}
+.quiz-settings .choice:hover{border-color:var(--choice-active)}
+.quiz-settings .choice:has(input:checked){background:var(--choice-selected);color:var(--choice-selected-text);border-color:var(--choice-active)}
+.quiz-settings .choice:has(input:focus-visible){outline:3px solid var(--choice-focus);outline-offset:2px}
+.quiz-settings .choice input:focus-visible{outline:none}
 .settings-summary{font-size:13px;color:var(--muted);margin-top:11px;min-height:20px}
-.dark .choice span{background:#25283d;color:#c9cde5;border-color:#464a65}
-.dark .choice input:checked+span{background:#403969;color:#eae6ff;border-color:#b3aaff}
+@media(max-width:420px){.choice-grid.count-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quiz-settings .choice{gap:4px;padding:7px 3px}.quiz-settings .choice input[type=radio]{flex-basis:13px;width:13px;height:13px}.quiz-settings .choice span{font-size:12px}}
 /* Results: meaningful score distribution, accessible summary and filtered review. */
 #resultsContent{--result-good:#279b70;--result-bad:#dc6578;--result-skip:#cbd0dc;--result-card:#f7f8fc;--result-good-text:#18734e;--result-bad-text:#a83c52;--result-skip-text:#626c83;--result-good-bg:#e7f7ee;--result-bad-bg:#fdf0f2;--result-skip-bg:#eef0f5;max-width:930px}
 .results-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
