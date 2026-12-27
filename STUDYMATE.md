@@ -1,0 +1,2 @@
+## Online groups
+Run node build.mjs and deploy dist/server/index.js as a Cloudflare Worker with a private R2 bucket bound as BUCKET. The static preview only supports local features. Use HTTPS and restrict site access to trusted participants. Group codes grant access to everyone who holds them. Share only material intended for the entire group. Member identity is stored in each browser. Leaving removes that browser’s shared items and progress from the server. Group views display up to 20 members and 20 shared items. Use Refresh to see updates.
